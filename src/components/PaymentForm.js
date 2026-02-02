@@ -16,7 +16,7 @@ function PaymentForm() {
     const interval = setInterval(async () => {
       try {
         const res = await fetch(
-          `http://localhost:5000/payment-status/${paymentId}`
+          `https://smart-payment-orchestrator.onrender.com/payment-status/${paymentId}`
         );
         const data = await res.json();
 
@@ -80,23 +80,26 @@ function PaymentForm() {
     setStatus("🔄 Initiating payment...");
 
     try {
-      const response = await fetch("http://localhost:5000/pay", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          amount,
-          method,
-          details: {
-            upiId,
-            cardNumber,
-            expiry,
-            cvv,
-            walletId,
+      const response = await fetch(
+        "https://smart-payment-orchestrator.onrender.com/pay",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
           },
-        }),
-      });
+          body: JSON.stringify({
+            amount,
+            method,
+            details: {
+              upiId,
+              cardNumber,
+              expiry,
+              cvv,
+              walletId,
+            },
+          }),
+        }
+      );
 
       const data = await response.json();
 
@@ -123,8 +126,6 @@ function PaymentForm() {
         <p style={{ fontSize: "12px", color: "#555" }}>Amount payable</p>
         <h3 style={{ margin: "4px 0" }}>₹{amount || "--"}</h3>
       </div>
-
-      
 
       <input
         type="number"
@@ -237,5 +238,6 @@ const styles = {
 };
 
 export default PaymentForm;
+
 
 
